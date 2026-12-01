@@ -1,0 +1,4 @@
+variant,answerable_questions,unanswerable_questions,nonempty_at_most5,task2_1_points,recall_at_5,kept,rejected,task2_3_points,task3_points
+B0,46,14,1.0,5.0,0.2826086956521739,1.0,0.0,0.0,0.0
+V1,46,14,1.0,5.0,0.391304347826087,1.0,0.7142857142857143,0.0,7.142857142857144
+V2,46,14,1.0,5.0,0.43478260869565216,1.0,1.0,0.0,10.0

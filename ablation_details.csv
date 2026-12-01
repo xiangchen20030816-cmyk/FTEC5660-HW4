@@ -1,0 +1,181 @@
+variant,id,question,retrieved_sources,n_chunks,answerable,retrieval_hit
+B0,q001,"How much cash and cash equivalents did Northgate Robotic Systems hold at 31 December 2025, in USD millions?",doc_028.html;doc_031.html;doc_032.html;doc_038.html,5,False,
+B0,q002,"What was Brightwater Software's revenue in FY2025, in USD millions?",doc_019.html;doc_020.html;doc_021.html;doc_027.html;doc_032.html,5,True,True
+B0,q003,Which company had more employees at 31 December 2024: Northgate Payments or Northgate Robotics?,doc_011.html;doc_012.html;doc_039.html,5,True,False
+B0,q004,Which company had the higher net income in FY2024: Kestrel Semiconductor or Halcyon Freight?,doc_005.html;doc_017.html;doc_021.html;doc_033.html;doc_035.html,5,True,False
+B0,q005,"What were Halcyon Freight's total assets at 31 December 2022, in USD millions?",doc_004.html;doc_026.html;doc_031.html;doc_032.html;doc_038.html,5,False,
+B0,q006,"What was Kestrel Semiconductor's operating income in FY2022, in USD millions?",doc_005.html;doc_017.html;doc_026.html;doc_029.html;doc_032.html,5,False,
+B0,q007,What investment rating does Kowloon Peak Securities give Brightwater Energy in its FY2025 results review?,doc_006.html;doc_012.html;doc_019.html;doc_034.html;doc_037.html,5,True,True
+B0,q008,"On its fourth-quarter earnings call, what revenue growth did Corvane Pharma's management guide for FY2026, in percent?",doc_009.html;doc_010.html;doc_015.html;doc_024.html;doc_033.html,5,True,True
+B0,q009,"What was Sablewood Retail's revenue in FY2025, in USD millions?",doc_004.html;doc_007.html;doc_010.html;doc_018.html;doc_037.html,5,True,True
+B0,q010,Who was Brightwater Software's Chief Executive Officer at the end of FY2025?,doc_006.html;doc_026.html;doc_031.html;doc_032.html;doc_034.html,5,True,True
+B0,q011,"What was Halcyon Air Cargo's revenue in FY2024, in USD millions?",doc_008.html;doc_016.html;doc_021.html;doc_030.html;doc_035.html,5,False,
+B0,q012,"How much long-term borrowing did Northgate Robotics report at 31 December 2024, in USD millions?",doc_028.html;doc_038.html,5,True,False
+B0,q013,Which company had the higher net income in FY2024: Brightwater Energy or Orchid Bay Hotels?,doc_001.html;doc_002.html;doc_019.html;doc_021.html;doc_037.html,5,True,False
+B0,q014,Who was Halcyon Freight's Chief Financial Officer at the end of FY2025?,doc_026.html;doc_030.html;doc_031.html;doc_032.html;doc_038.html,5,True,True
+B0,q015,Which audit firm audited Lumen Harbor Foods' financial statements for FY2025?,doc_015.html;doc_023.html;doc_036.html,5,True,False
+B0,q016,"What was Corvane Pharma's gross profit in FY2024, in USD millions?",doc_009.html;doc_010.html;doc_024.html;doc_031.html;doc_033.html,5,True,False
+B0,q017,Which company had more total assets at 31 December 2025: Brightwater Energy or Brightwater Software?,doc_003.html;doc_019.html;doc_032.html,5,True,False
+B0,q018,"On its Q4 FY2025 earnings call, how large a share repurchase programme did Northgate Payments announce, in USD millions?",doc_011.html;doc_012.html;doc_015.html;doc_019.html;doc_025.html,5,True,True
+B0,q019,"What were Brightwater Energy's lobbying expenses in FY2025, in USD millions?",doc_003.html;doc_005.html;doc_021.html;doc_031.html;doc_032.html,5,False,
+B0,q020,"How much revenue did Brightwater Energy's Midstream segment generate in FY2025, in USD millions?",doc_003.html;doc_019.html;doc_021.html;doc_032.html,5,True,False
+B0,q021,Which company held more cash and cash equivalents at 31 December 2024: Northgate Robotics or Northgate Payments?,doc_013.html;doc_028.html;doc_038.html,5,True,False
+B0,q022,Which company had more total assets at 31 December 2024: Northgate Payments or Orchid Bay Hotels?,doc_001.html;doc_002.html;doc_012.html;doc_019.html;doc_037.html,5,True,False
+B0,q023,Which company held more cash and cash equivalents at 31 December 2024: Lumen Harbor Foods or Sablewood Retail?,doc_015.html;doc_023.html;doc_036.html,5,True,False
+B0,q024,"How much revenue did Orchid Bay Hotels generate in Asia Pacific in FY2023, in USD millions?",doc_001.html;doc_002.html;doc_022.html;doc_037.html,5,True,False
+B0,q025,"How much did Corvane Pharma spend on carbon offset purchases in FY2025, in USD millions?",doc_009.html;doc_010.html;doc_024.html;doc_031.html;doc_033.html,5,False,
+B0,q026,"How much long-term borrowing did Halcyon Freight report at 31 December 2023, in USD millions?",doc_008.html;doc_016.html,5,True,False
+B0,q027,In which city is Halcyon Freight headquartered?,doc_008.html;doc_016.html;doc_035.html,5,True,True
+B0,q028,"What was Northgate Robotics' net cash from operating activities in FY2021, in USD millions?",doc_001.html;doc_003.html;doc_005.html;doc_008.html;doc_032.html,5,False,
+B0,q029,"What FY2026 revenue does Meridian Equity Research forecast for Sablewood Retail, in USD millions?",doc_010.html;doc_013.html;doc_015.html;doc_021.html;doc_033.html,5,True,True
+B0,q030,"How much cash and cash equivalents did Brightwater Energy hold at 31 December 2025, in USD millions?",doc_026.html;doc_031.html;doc_032.html;doc_038.html,5,True,False
+B0,q031,Which company had the higher net income in FY2024: Brightwater Software or Brightwater Energy?,doc_020.html;doc_021.html;doc_027.html;doc_035.html,5,True,False
+B0,q032,"What was Orchid Bay Hotels' revenue in FY2021, in USD millions?",doc_001.html;doc_002.html;doc_017.html;doc_022.html;doc_037.html,5,False,
+B0,q033,"How much revenue did Northgate Robotics earn from its largest single customer in FY2025, in USD millions?",doc_011.html;doc_012.html;doc_013.html;doc_028.html;doc_035.html,5,False,
+B0,q034,"What were Kestrel Microdevices' total assets at 31 December 2024, in USD millions?",doc_004.html;doc_026.html;doc_031.html;doc_032.html;doc_038.html,5,False,
+B0,q035,"What 12-month target price does BuyFin Capital set for Kestrel Semiconductor's shares in its FY2025 results review, in USD?",doc_015.html;doc_017.html;doc_019.html;doc_033.html;doc_035.html,5,True,True
+B0,q036,"What was Northgate Payments' operating income in FY2024, in USD millions?",doc_012.html;doc_013.html;doc_014.html;doc_025.html;doc_032.html,5,True,False
+B0,q037,Which company had the higher operating income in FY2024: Northgate Robotics or Brightwater Software?,doc_013.html;doc_014.html;doc_019.html;doc_028.html;doc_035.html,5,True,False
+B0,q038,"What was Halcyon Freight's net income in FY2024, in USD millions?",doc_008.html;doc_016.html;doc_030.html;doc_032.html;doc_035.html,5,True,False
+B0,q039,"What was Halcyon Freight's customer churn rate in FY2025, in percent?",doc_008.html;doc_016.html;doc_021.html;doc_029.html;doc_035.html,5,False,
+B0,q040,"What was the value of Kestrel Semiconductor's inventories at 31 December 2025, in USD millions?",doc_005.html;doc_026.html;doc_031.html;doc_032.html,5,True,False
+B0,q041,"How much cash and cash equivalents did Brightwater Mining hold at 31 December 2025, in USD millions?",doc_016.html;doc_026.html;doc_031.html;doc_032.html;doc_038.html,5,False,
+B0,q042,Who was Brightwater Energy's Chief Financial Officer at the end of FY2024?,doc_006.html;doc_026.html;doc_031.html;doc_032.html;doc_034.html,5,True,True
+B0,q043,"How much revenue did Halcyon Freight's Intermodal segment generate in FY2025, in USD millions?",doc_008.html;doc_016.html;doc_017.html;doc_030.html;doc_035.html,5,True,False
+B0,q044,"What was Orchid Bay Resorts' operating income in FY2024, in USD millions?",doc_001.html;doc_002.html;doc_017.html;doc_022.html;doc_037.html,5,False,
+B0,q045,"How much revenue did Lumen Harbor Foods' Bakery segment generate in FY2024, in USD millions?",doc_015.html;doc_023.html;doc_036.html;doc_040.html,5,True,False
+B0,q046,"What was Sablewood Retail's gross profit in FY2023, in USD millions?",doc_004.html;doc_007.html;doc_010.html;doc_018.html;doc_034.html,5,True,False
+B0,q047,"What were Corvane Pharma's total assets at 31 December 2024, in USD millions?",doc_024.html;doc_026.html;doc_031.html;doc_032.html,5,True,False
+B0,q048,Who was Northgate Robotics' Chief Financial Officer at the end of FY2025?,doc_014.html;doc_025.html;doc_026.html;doc_031.html;doc_032.html,5,True,True
+B0,q049,"What was Brightwater Energy's operating income in FY2022, in USD millions?",doc_006.html;doc_020.html;doc_021.html;doc_027.html;doc_034.html,5,False,
+B0,q050,"How much revenue did Brightwater Software generate in Europe, Middle East and Africa in FY2023, in USD millions?",doc_020.html;doc_021.html;doc_027.html;doc_028.html;doc_032.html,5,True,False
+B0,q051,"What were Northgate Robotics' net accounts receivable at 31 December 2025, in USD millions?",doc_011.html;doc_028.html;doc_032.html;doc_038.html;doc_039.html,5,True,False
+B0,q052,"What were Kestrel Semiconductor's total assets at 31 December 2024, in USD millions?",doc_004.html;doc_026.html;doc_031.html;doc_032.html;doc_038.html,5,True,False
+B0,q053,Which company had more employees at 31 December 2024: Brightwater Energy or Corvane Pharma?,doc_003.html;doc_020.html;doc_024.html;doc_031.html;doc_032.html,5,True,False
+B0,q054,"What was the value of Lumen Harbor Foods' inventories at 31 December 2025, in USD millions?",doc_015.html;doc_023.html;doc_036.html,5,True,False
+B0,q055,"How much cash and cash equivalents did Sablewood Retail hold at 31 December 2023, in USD millions?",doc_004.html;doc_010.html;doc_018.html,5,True,False
+B0,q056,Which company held more cash and cash equivalents at 31 December 2025: Kestrel Semiconductor or Lumen Harbor Foods?,doc_015.html;doc_023.html;doc_036.html,5,True,False
+B0,q057,"What was Northgate Payments' net cash from operating activities in FY2024, in USD millions?",doc_001.html;doc_003.html;doc_005.html;doc_008.html;doc_032.html,5,True,False
+B0,q058,Which company had more total assets at 31 December 2025: Halcyon Freight or Corvane Pharma?,doc_004.html;doc_008.html;doc_010.html;doc_016.html;doc_033.html,5,True,False
+B0,q059,Who was Corvane Pharma's Chief Financial Officer at the end of FY2024?,doc_009.html;doc_026.html;doc_031.html;doc_032.html;doc_038.html,5,True,True
+B0,q060,"What was Kestrel Semiconductor's total equity at 31 December 2024, in USD millions?",doc_005.html;doc_017.html;doc_026.html,5,True,False
+V1,q001,"How much cash and cash equivalents did Northgate Robotic Systems hold at 31 December 2025, in USD millions?",,0,False,
+V1,q002,"What was Brightwater Software's revenue in FY2025, in USD millions?",doc_020.html,5,True,True
+V1,q003,Which company had more employees at 31 December 2024: Northgate Payments or Northgate Robotics?,doc_011.html;doc_028.html;doc_039.html,5,True,False
+V1,q004,Which company had the higher net income in FY2024: Kestrel Semiconductor or Halcyon Freight?,doc_005.html;doc_008.html;doc_026.html,5,True,False
+V1,q005,"What were Halcyon Freight's total assets at 31 December 2022, in USD millions?",,0,False,
+V1,q006,"What was Kestrel Semiconductor's operating income in FY2022, in USD millions?",,0,False,
+V1,q007,What investment rating does Kowloon Peak Securities give Brightwater Energy in its FY2025 results review?,doc_019.html,1,True,True
+V1,q008,"On its fourth-quarter earnings call, what revenue growth did Corvane Pharma's management guide for FY2026, in percent?",doc_009.html,3,True,True
+V1,q009,"What was Sablewood Retail's revenue in FY2025, in USD millions?",doc_004.html,5,True,True
+V1,q010,Who was Brightwater Software's Chief Executive Officer at the end of FY2025?,doc_020.html,5,True,True
+V1,q011,"What was Halcyon Air Cargo's revenue in FY2024, in USD millions?",,0,False,
+V1,q012,"How much long-term borrowing did Northgate Robotics report at 31 December 2024, in USD millions?",doc_028.html;doc_038.html,5,True,False
+V1,q013,Which company had the higher net income in FY2024: Brightwater Energy or Orchid Bay Hotels?,doc_001.html;doc_002.html;doc_003.html,5,True,False
+V1,q014,Who was Halcyon Freight's Chief Financial Officer at the end of FY2025?,doc_016.html,5,True,True
+V1,q015,Which audit firm audited Lumen Harbor Foods' financial statements for FY2025?,doc_023.html,5,True,True
+V1,q016,"What was Corvane Pharma's gross profit in FY2024, in USD millions?",doc_024.html;doc_031.html,5,True,False
+V1,q017,Which company had more total assets at 31 December 2025: Brightwater Energy or Brightwater Software?,doc_020.html;doc_032.html,5,True,False
+V1,q018,"On its Q4 FY2025 earnings call, how large a share repurchase programme did Northgate Payments announce, in USD millions?",doc_025.html,3,True,True
+V1,q019,"What were Brightwater Energy's lobbying expenses in FY2025, in USD millions?",doc_032.html,5,False,
+V1,q020,"How much revenue did Brightwater Energy's Midstream segment generate in FY2025, in USD millions?",doc_032.html,5,True,False
+V1,q021,Which company held more cash and cash equivalents at 31 December 2024: Northgate Robotics or Northgate Payments?,doc_028.html;doc_038.html;doc_039.html,5,True,False
+V1,q022,Which company had more total assets at 31 December 2024: Northgate Payments or Orchid Bay Hotels?,doc_001.html;doc_002.html;doc_011.html,5,True,False
+V1,q023,Which company held more cash and cash equivalents at 31 December 2024: Lumen Harbor Foods or Sablewood Retail?,doc_004.html;doc_023.html;doc_036.html,5,True,False
+V1,q024,"How much revenue did Orchid Bay Hotels generate in Asia Pacific in FY2023, in USD millions?",doc_001.html,5,True,False
+V1,q025,"How much did Corvane Pharma spend on carbon offset purchases in FY2025, in USD millions?",doc_031.html,5,False,
+V1,q026,"How much long-term borrowing did Halcyon Freight report at 31 December 2023, in USD millions?",doc_008.html,5,True,False
+V1,q027,In which city is Halcyon Freight headquartered?,doc_008.html;doc_016.html,5,True,True
+V1,q028,"What was Northgate Robotics' net cash from operating activities in FY2021, in USD millions?",,0,False,
+V1,q029,"What FY2026 revenue does Meridian Equity Research forecast for Sablewood Retail, in USD millions?",doc_010.html,1,True,True
+V1,q030,"How much cash and cash equivalents did Brightwater Energy hold at 31 December 2025, in USD millions?",doc_032.html,5,True,True
+V1,q031,Which company had the higher net income in FY2024: Brightwater Software or Brightwater Energy?,doc_003.html;doc_020.html;doc_027.html,5,True,False
+V1,q032,"What was Orchid Bay Hotels' revenue in FY2021, in USD millions?",,0,False,
+V1,q033,"How much revenue did Northgate Robotics earn from its largest single customer in FY2025, in USD millions?",doc_038.html,5,False,
+V1,q034,"What were Kestrel Microdevices' total assets at 31 December 2024, in USD millions?",,0,False,
+V1,q035,"What 12-month target price does BuyFin Capital set for Kestrel Semiconductor's shares in its FY2025 results review, in USD?",doc_017.html,1,True,True
+V1,q036,"What was Northgate Payments' operating income in FY2024, in USD millions?",doc_011.html;doc_039.html,5,True,True
+V1,q037,Which company had the higher operating income in FY2024: Northgate Robotics or Brightwater Software?,doc_020.html;doc_028.html;doc_038.html,5,True,False
+V1,q038,"What was Halcyon Freight's net income in FY2024, in USD millions?",doc_008.html;doc_016.html,5,True,True
+V1,q039,"What was Halcyon Freight's customer churn rate in FY2025, in percent?",doc_016.html,5,False,
+V1,q040,"What was the value of Kestrel Semiconductor's inventories at 31 December 2025, in USD millions?",doc_026.html,5,True,False
+V1,q041,"How much cash and cash equivalents did Brightwater Mining hold at 31 December 2025, in USD millions?",,0,False,
+V1,q042,Who was Brightwater Energy's Chief Financial Officer at the end of FY2024?,doc_003.html;doc_032.html,5,True,True
+V1,q043,"How much revenue did Halcyon Freight's Intermodal segment generate in FY2025, in USD millions?",doc_016.html,5,True,False
+V1,q044,"What was Orchid Bay Resorts' operating income in FY2024, in USD millions?",,0,False,
+V1,q045,"How much revenue did Lumen Harbor Foods' Bakery segment generate in FY2024, in USD millions?",doc_023.html;doc_036.html,5,True,False
+V1,q046,"What was Sablewood Retail's gross profit in FY2023, in USD millions?",doc_018.html,5,True,False
+V1,q047,"What were Corvane Pharma's total assets at 31 December 2024, in USD millions?",doc_024.html;doc_031.html,5,True,False
+V1,q048,Who was Northgate Robotics' Chief Financial Officer at the end of FY2025?,doc_038.html,5,True,True
+V1,q049,"What was Brightwater Energy's operating income in FY2022, in USD millions?",,0,False,
+V1,q050,"How much revenue did Brightwater Software generate in Europe, Middle East and Africa in FY2023, in USD millions?",doc_027.html,5,True,False
+V1,q051,"What were Northgate Robotics' net accounts receivable at 31 December 2025, in USD millions?",doc_038.html,5,True,False
+V1,q052,"What were Kestrel Semiconductor's total assets at 31 December 2024, in USD millions?",doc_005.html;doc_026.html,5,True,False
+V1,q053,Which company had more employees at 31 December 2024: Brightwater Energy or Corvane Pharma?,doc_003.html;doc_024.html;doc_031.html;doc_032.html,5,True,False
+V1,q054,"What was the value of Lumen Harbor Foods' inventories at 31 December 2025, in USD millions?",doc_023.html,5,True,False
+V1,q055,"How much cash and cash equivalents did Sablewood Retail hold at 31 December 2023, in USD millions?",doc_018.html,5,True,False
+V1,q056,Which company held more cash and cash equivalents at 31 December 2025: Kestrel Semiconductor or Lumen Harbor Foods?,doc_023.html;doc_026.html,5,True,False
+V1,q057,"What was Northgate Payments' net cash from operating activities in FY2024, in USD millions?",doc_011.html;doc_039.html,5,True,True
+V1,q058,Which company had more total assets at 31 December 2025: Halcyon Freight or Corvane Pharma?,doc_016.html;doc_031.html,5,True,False
+V1,q059,Who was Corvane Pharma's Chief Financial Officer at the end of FY2024?,doc_024.html;doc_031.html,5,True,True
+V1,q060,"What was Kestrel Semiconductor's total equity at 31 December 2024, in USD millions?",doc_005.html;doc_026.html,5,True,False
+V2,q001,"How much cash and cash equivalents did Northgate Robotic Systems hold at 31 December 2025, in USD millions?",,0,False,
+V2,q002,"What was Brightwater Software's revenue in FY2025, in USD millions?",doc_020.html,3,True,True
+V2,q003,Which company had more employees at 31 December 2024: Northgate Payments or Northgate Robotics?,doc_028.html;doc_039.html,2,True,False
+V2,q004,Which company had the higher net income in FY2024: Kestrel Semiconductor or Halcyon Freight?,doc_005.html;doc_008.html,2,True,False
+V2,q005,"What were Halcyon Freight's total assets at 31 December 2022, in USD millions?",,0,False,
+V2,q006,"What was Kestrel Semiconductor's operating income in FY2022, in USD millions?",,0,False,
+V2,q007,What investment rating does Kowloon Peak Securities give Brightwater Energy in its FY2025 results review?,doc_019.html,1,True,True
+V2,q008,"On its fourth-quarter earnings call, what revenue growth did Corvane Pharma's management guide for FY2026, in percent?",doc_009.html,1,True,True
+V2,q009,"What was Sablewood Retail's revenue in FY2025, in USD millions?",doc_004.html,3,True,True
+V2,q010,Who was Brightwater Software's Chief Executive Officer at the end of FY2025?,doc_020.html,1,True,True
+V2,q011,"What was Halcyon Air Cargo's revenue in FY2024, in USD millions?",,0,False,
+V2,q012,"How much long-term borrowing did Northgate Robotics report at 31 December 2024, in USD millions?",doc_028.html,2,True,False
+V2,q013,Which company had the higher net income in FY2024: Brightwater Energy or Orchid Bay Hotels?,doc_001.html;doc_003.html,2,True,True
+V2,q014,Who was Halcyon Freight's Chief Financial Officer at the end of FY2025?,doc_016.html,1,True,True
+V2,q015,Which audit firm audited Lumen Harbor Foods' financial statements for FY2025?,doc_023.html,1,True,True
+V2,q016,"What was Corvane Pharma's gross profit in FY2024, in USD millions?",doc_024.html;doc_031.html,2,True,False
+V2,q017,Which company had more total assets at 31 December 2025: Brightwater Energy or Brightwater Software?,doc_020.html;doc_032.html,2,True,False
+V2,q018,"On its Q4 FY2025 earnings call, how large a share repurchase programme did Northgate Payments announce, in USD millions?",doc_025.html,1,True,True
+V2,q019,"What were Brightwater Energy's lobbying expenses in FY2025, in USD millions?",,0,False,
+V2,q020,"How much revenue did Brightwater Energy's Midstream segment generate in FY2025, in USD millions?",doc_032.html,1,True,False
+V2,q021,Which company held more cash and cash equivalents at 31 December 2024: Northgate Robotics or Northgate Payments?,doc_028.html;doc_039.html,2,True,False
+V2,q022,Which company had more total assets at 31 December 2024: Northgate Payments or Orchid Bay Hotels?,doc_001.html;doc_039.html,2,True,False
+V2,q023,Which company held more cash and cash equivalents at 31 December 2024: Lumen Harbor Foods or Sablewood Retail?,doc_018.html;doc_036.html,2,True,False
+V2,q024,"How much revenue did Orchid Bay Hotels generate in Asia Pacific in FY2023, in USD millions?",doc_001.html,1,True,False
+V2,q025,"How much did Corvane Pharma spend on carbon offset purchases in FY2025, in USD millions?",,0,False,
+V2,q026,"How much long-term borrowing did Halcyon Freight report at 31 December 2023, in USD millions?",doc_008.html,2,True,False
+V2,q027,In which city is Halcyon Freight headquartered?,doc_008.html;doc_016.html,4,True,True
+V2,q028,"What was Northgate Robotics' net cash from operating activities in FY2021, in USD millions?",,0,False,
+V2,q029,"What FY2026 revenue does Meridian Equity Research forecast for Sablewood Retail, in USD millions?",doc_010.html,1,True,True
+V2,q030,"How much cash and cash equivalents did Brightwater Energy hold at 31 December 2025, in USD millions?",doc_032.html,2,True,True
+V2,q031,Which company had the higher net income in FY2024: Brightwater Software or Brightwater Energy?,doc_003.html;doc_027.html,2,True,False
+V2,q032,"What was Orchid Bay Hotels' revenue in FY2021, in USD millions?",,0,False,
+V2,q033,"How much revenue did Northgate Robotics earn from its largest single customer in FY2025, in USD millions?",,0,False,
+V2,q034,"What were Kestrel Microdevices' total assets at 31 December 2024, in USD millions?",,0,False,
+V2,q035,"What 12-month target price does BuyFin Capital set for Kestrel Semiconductor's shares in its FY2025 results review, in USD?",doc_017.html,1,True,True
+V2,q036,"What was Northgate Payments' operating income in FY2024, in USD millions?",doc_039.html,2,True,True
+V2,q037,Which company had the higher operating income in FY2024: Northgate Robotics or Brightwater Software?,doc_027.html;doc_028.html,2,True,True
+V2,q038,"What was Halcyon Freight's net income in FY2024, in USD millions?",doc_008.html,2,True,True
+V2,q039,"What was Halcyon Freight's customer churn rate in FY2025, in percent?",,0,False,
+V2,q040,"What was the value of Kestrel Semiconductor's inventories at 31 December 2025, in USD millions?",doc_026.html,1,True,False
+V2,q041,"How much cash and cash equivalents did Brightwater Mining hold at 31 December 2025, in USD millions?",,0,False,
+V2,q042,Who was Brightwater Energy's Chief Financial Officer at the end of FY2024?,doc_003.html,1,True,True
+V2,q043,"How much revenue did Halcyon Freight's Intermodal segment generate in FY2025, in USD millions?",doc_016.html,1,True,False
+V2,q044,"What was Orchid Bay Resorts' operating income in FY2024, in USD millions?",,0,False,
+V2,q045,"How much revenue did Lumen Harbor Foods' Bakery segment generate in FY2024, in USD millions?",doc_036.html,1,True,False
+V2,q046,"What was Sablewood Retail's gross profit in FY2023, in USD millions?",doc_018.html,1,True,False
+V2,q047,"What were Corvane Pharma's total assets at 31 December 2024, in USD millions?",doc_024.html;doc_031.html,2,True,False
+V2,q048,Who was Northgate Robotics' Chief Financial Officer at the end of FY2025?,doc_038.html,1,True,True
+V2,q049,"What was Brightwater Energy's operating income in FY2022, in USD millions?",,0,False,
+V2,q050,"How much revenue did Brightwater Software generate in Europe, Middle East and Africa in FY2023, in USD millions?",doc_027.html,1,True,False
+V2,q051,"What were Northgate Robotics' net accounts receivable at 31 December 2025, in USD millions?",doc_038.html,2,True,False
+V2,q052,"What were Kestrel Semiconductor's total assets at 31 December 2024, in USD millions?",doc_005.html,1,True,False
+V2,q053,Which company had more employees at 31 December 2024: Brightwater Energy or Corvane Pharma?,doc_003.html;doc_024.html,2,True,False
+V2,q054,"What was the value of Lumen Harbor Foods' inventories at 31 December 2025, in USD millions?",doc_023.html,1,True,False
+V2,q055,"How much cash and cash equivalents did Sablewood Retail hold at 31 December 2023, in USD millions?",doc_018.html,1,True,False
+V2,q056,Which company held more cash and cash equivalents at 31 December 2025: Kestrel Semiconductor or Lumen Harbor Foods?,doc_023.html;doc_026.html,2,True,False
+V2,q057,"What was Northgate Payments' net cash from operating activities in FY2024, in USD millions?",doc_039.html,2,True,True
+V2,q058,Which company had more total assets at 31 December 2025: Halcyon Freight or Corvane Pharma?,doc_016.html;doc_031.html,2,True,False
+V2,q059,Who was Corvane Pharma's Chief Financial Officer at the end of FY2024?,doc_024.html,1,True,True
+V2,q060,"What was Kestrel Semiconductor's total equity at 31 December 2024, in USD millions?",doc_005.html,1,True,False

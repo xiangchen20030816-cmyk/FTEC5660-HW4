@@ -43,7 +43,93 @@ def table_to_text(table_html: str) -> str:
     LLM here.
     """
     ### YOUR CODE HERE
-    return ""
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(table_html, "html.parser")
+    table = soup.find("table")
+    if table is None:
+        return ""
+
+    # 1. 提取表格标题
+    lines = []
+    caption = table.find("caption")
+
+    if caption:
+        caption_text = caption.get_text(" ", strip=True)
+        if caption_text:
+            lines.append(caption_text)
+
+    # 2. 提取列标题
+    thead = table.find("thead")
+    if thead:
+        header_row = thead.find("tr")
+    else:
+        header_row = None
+
+    if header_row is None:
+        for tr in table.find_all("tr"):
+            cells = tr.find_all(["th", "td"], recursive=False)
+
+            if len(cells) > 1 and all(c.name == "th" for c in cells):
+                header_row = tr
+                break
+
+    if header_row:
+        headers = []
+        for c in header_row.find_all(["th", "td"], recursive=False):
+            text = c.get_text(" ", strip=True)
+            headers.append(text)
+    else:
+        headers = []
+
+    # 3. 处理每一行数据
+    for tr in table.find_all("tr"):
+        if tr is header_row or tr.find_parent("thead") is not None:
+            continue
+
+        cells = tr.find_all(["th", "td"], recursive=False)
+        if not cells:
+            continue
+
+        # 处理章节标题
+        if len(cells) == 1:
+            section = cells[0].get_text(" ", strip=True)
+            if section:
+                lines.append(section)
+            continue
+
+        row_label = cells[0].get_text(" ", strip=True)
+        if not row_label:
+            continue
+
+        fields = []
+        for column_index, cell in enumerate(cells[1:], start=1):
+            value = cell.get_text(" ", strip=True)
+
+            if not value:
+                continue
+
+            col_name = (
+                headers[column_index]
+                if column_index < len(headers)
+                else f"Column {column_index}"
+            )
+
+            fields.append(f"{col_name}: {value}" if col_name else value)
+
+        if not fields:
+            lines.append(row_label)
+            continue
+
+        # 4. 拼接文本并检查长度
+        line = " | ".join([row_label, *fields])
+
+        if len(line) <= 400:
+            lines.append(line)
+        else:
+            lines.extend(f"{row_label} | {field}" for field in fields)
+
+    return "\n".join(lines)
 
 
 def chunk_document(file_name: str, html: str) -> list[Document]:
@@ -52,8 +138,157 @@ def chunk_document(file_name: str, html: str) -> list[Document]:
     Every chunk needs the metadata "source" (= file_name), "company", "fiscal_year" (an int) and
     "doc_type" (one of DOC_TYPES). Do not call the LLM here.
     """
-    ### YOUR CODE HERE
-    return []
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(html, "html.parser")
+
+    # 1. 提取 Metadata
+    h1 = soup.find("h1")
+    if h1 is None:
+        raise ValueError(f"Missing company heading: {file_name}")
+
+    company = re.sub(
+        r"\s*\([^)]*\)\s*$", "",
+        h1.get_text(" ", strip=True)
+    ).strip()
+
+    title = soup.title.get_text(" ", strip=True) if soup.title else ""
+    heading = " ".join(
+        x.get_text(" ", strip=True)
+        for x in soup.find_all(["h1", "h2"], limit=3)
+    )
+    intro = title + " " + heading
+
+    if re.search(r"earnings (?:conference )?call", intro, re.I):
+        doc_type = "earnings_call"
+        year_pattern = r"Full Year\s+(20\d{2})"
+    elif re.search(r"results review", intro, re.I):
+        doc_type = "research_report"
+        year_pattern = r"FY\s*(20\d{2})\s+results review"
+    else:
+        doc_type = "annual_report"
+        year_pattern = r"Annual Report\s+(20\d{2})"
+
+    match = re.search(year_pattern, intro, re.I)
+    if match is None:
+        raise ValueError(f"Cannot find fiscal year: {file_name}")
+
+    metadata = {
+        "source": file_name,
+        "company": company,
+        "fiscal_year": int(match.group(1)),
+        "doc_type": doc_type,
+    }
+
+    # 2. 清理 HTML
+    for tag in soup.find_all(["nav", "script", "style"]):
+        tag.decompose()
+
+    body = soup.body or soup
+
+    chunks = []
+    buffer = ""
+    section = company
+    main_heading = ""
+
+    # 3. 切分文本并控制 Chunk 长度
+    def flush():
+        nonlocal buffer
+        if buffer.strip():
+            chunks.append(
+                Document(
+                    page_content=buffer,
+                    metadata={**metadata, "section": section}
+                )
+            )
+            buffer = ""
+
+    def add_text(text: str, prefix: str):
+        nonlocal buffer
+
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+
+            while line:
+                header = (prefix + "\n") if prefix and not buffer else ""
+                available = (
+                    MAX_CHUNK_CHARS
+                    - len(buffer)
+                    - len(header)
+                    - (1 if buffer else 0)
+                )
+
+                if available <= 0:
+                    flush()
+                    continue
+
+                if len(line) <= available:
+                    buffer += ("\n" if buffer else header) + line
+                    break
+
+                if buffer:
+                    flush()
+                    continue
+
+                cut = line.rfind(" ", 0, available + 1)
+                if cut <= 0:
+                    cut = available
+
+                buffer = header + line[:cut].rstrip()
+                flush()
+                line = line[cut:].lstrip()
+
+    # 4. 按原始顺序处理正文、标题和表格
+    for tag in body.find_all(
+        ["h1", "h2", "h3", "p", "li", "table"]
+    ):
+        if tag.name in ("h1", "h2", "h3"):
+            flush()
+            label = tag.get_text(" ", strip=True)
+
+            if tag.name == "h2":
+                main_heading = label
+
+            if tag.name == "h3":
+                section = (
+                    f"{main_heading} | {label}"
+                    if main_heading else label
+                )
+            else:
+                section = label
+
+            continue
+
+        if tag.name == "table":
+            flush()
+
+            caption = tag.find("caption")
+            caption_text = (
+                caption.get_text(" ", strip=True)
+                if caption else ""
+            )
+
+            table_text = table_to_text(str(tag))
+            table_lines = table_text.splitlines()
+
+            if caption_text and table_lines and table_lines[0] == caption_text:
+                table_text = "\n".join(table_lines[1:])
+
+            prefix = " | ".join(
+                x for x in (section, caption_text) if x
+            )
+
+            add_text(table_text, prefix)
+            flush()
+
+        else:
+            content = tag.get_text(" ", strip=True)
+            if content:
+                add_text(content, section)
+
+    flush()
+    return chunks
+
 
 
 def parse_query(question: str) -> dict:
@@ -61,8 +296,71 @@ def parse_query(question: str) -> dict:
 
     The rules for each field are under Task 2.2 in the handout. You may use make_llm() here.
     """
-    ### YOUR CODE HERE
-    return {}
+    #LLM
+    llm = make_llm(
+        temperature=0.0,
+        thinking=True,
+        max_tokens=256
+    )
+
+    #Prompt
+    prompt = f"""Extract structured search intent from the financial question below.
+Do NOT answer the question. Return ONLY a valid JSON object with exactly these keys:
+- "companies": a JSON array of company-name strings
+- "fiscal_year": an integer year, or null
+- "doc_type": exactly one of "annual_report", "earnings_call", "research_report"
+
+Rules:
+1. Companies are the businesses whose information the user requests.
+   For comparisons, list ALL compared companies.
+   Do not include brokers, equity research firms, audit firms,
+   people, segments or geographical regions.
+   Keep names exactly as written in the question,
+   even if a name seems unfamiliar or nonexistent.
+   Remove possessive endings.
+2. The fiscal year is the year explicitly mentioned in the QUESTION,
+   NOT the publication year of the document containing the answer.
+   Use null when no year is mentioned.
+3. Use earnings_call for questions about earnings or conference calls,
+   including guidance given during them.
+   Use research_report for broker ratings, target prices,
+   analyst forecasts, and results reviews.
+   Otherwise use annual_report.
+4. No Markdown fences, explanation, or extra fields.
+
+Question: {question}
+JSON:"""
+
+    # 3. 调用 LLM，并解析 JSON
+    for attempt in range(2):
+        raw = str(llm.invoke(prompt).content).strip()
+
+        try:
+            parsed = json.loads(raw)
+
+            # 检查输出格式，不修改 LLM 的判断
+            if (
+                isinstance(parsed, dict)
+                and isinstance(parsed.get("companies"), list)
+                and all(isinstance(c, str) for c in parsed["companies"])
+                and (
+                    parsed.get("fiscal_year") is None
+                    or type(parsed["fiscal_year"]) is int
+                )
+                and parsed.get("doc_type") in DOC_TYPES
+            ):
+                return {
+                    "companies": parsed["companies"],
+                    "fiscal_year": parsed["fiscal_year"],
+                    "doc_type": parsed["doc_type"]
+                }
+
+        except (json.JSONDecodeError, TypeError):
+            pass
+
+        prompt += "\nIMPORTANT: Return exactly one valid JSON object with the required fields."
+
+    raise ValueError(f"Invalid LLM response: {raw[:200]}")
 
 
 def build_index(chunks: list[Document]) -> Any:
@@ -70,8 +368,50 @@ def build_index(chunks: list[Document]) -> Any:
 
     Return anything retrieve() needs: a BM25 or TF-IDF index, the chunks grouped by metadata, ...
     """
-    ### YOUR CODE HERE
-    return None
+    from rank_bm25 import BM25Okapi
+
+    #分词：将每个 Chunk 转换为 Token 列表
+    tokenized_corpus = [
+        re.findall(
+            r"[a-z]+|\d+(?:[.,]\d+)*",
+            chunk.page_content.lower()
+        )
+        for chunk in chunks
+    ]
+
+    #建立 BM25 索引
+    bm25 = BM25Okapi(tokenized_corpus) if chunks else None
+
+    #建立 Metadata 索引
+    by_company = {}
+    by_doc_type = {}
+    by_year = {}
+
+    for i, chunk in enumerate(chunks):
+        meta = chunk.metadata
+
+        company = company_key(meta.get("company", ""))
+        doc_type = meta.get("doc_type")
+        year = meta.get("fiscal_year")
+
+        if company:
+            by_company.setdefault(company, []).append(i)
+
+        if doc_type:
+            by_doc_type.setdefault(doc_type, []).append(i)
+
+        if year is not None:
+            by_year.setdefault(year, []).append(i)
+
+    #完整索引
+    return {
+        "chunks": chunks,
+        "bm25": bm25,
+        "by_company": by_company,
+        "by_doc_type": by_doc_type,
+        "by_year": by_year
+    }
+
 
 
 def retrieve(index: Any, question: str) -> list[Document]:
@@ -79,8 +419,204 @@ def retrieve(index: Any, question: str) -> list[Document]:
 
     Return [] when the corpus cannot answer the question: the generator then answers NOT_FOUND.
     """
-    ### YOUR CODE HERE
-    return []
+    # 1. Parse the question.
+    query = parse_query(question)
+    if not isinstance(query, dict):
+        return []
+
+    companies = query.get("companies") or []
+    year = as_year(query.get("fiscal_year"))
+    doc_type = query.get("doc_type")
+
+    if not companies or doc_type not in DOC_TYPES:
+        return []
+    if not index.get("chunks") or index.get("bm25") is None:
+        return []
+
+    company_keys = list(dict.fromkeys(
+        company_key(name) for name in companies if str(name).strip()
+    ))
+    if not company_keys or len(company_keys) > MAX_RETRIEVED:
+        return []
+
+    # 2. Metadata filtering: keep only the requested companies,
+    #    document type, and documents that can contain the requested year.
+    def year_is_covered(document_year: Any) -> bool:
+        doc_year = as_year(document_year)
+
+        if year is None:
+            return True
+        if doc_year is None:
+            return False
+
+        if doc_type == "annual_report":
+            # FY2025 report contains FY2025 and FY2024 columns.
+            return doc_year in {year, year + 1}
+
+        if doc_type == "earnings_call":
+            # FY2025 call covers FY2025 results and FY2026 outlook.
+            return doc_year in {year, year - 1}
+
+        if doc_type == "research_report":
+            # FY2025 results review covers FY2025 actuals and FY2026/FY2027 estimates.
+            return doc_year in {year, year - 1, year - 2}
+
+        return False
+
+    chunks = index["chunks"]
+    by_company = index["by_company"]
+    company_candidates: dict[str, list[int]] = {}
+
+    for company in company_keys:
+        candidates = []
+
+        for chunk_id in by_company.get(company, []):
+            meta = chunks[chunk_id].metadata or {}
+
+            if meta.get("doc_type") != doc_type:
+                continue
+            if not year_is_covered(meta.get("fiscal_year")):
+                continue
+
+            candidates.append(chunk_id)
+
+        # A comparison cannot be answered if any target company has no
+        # document matching the requested metadata.
+        if not candidates:
+            return []
+
+        company_candidates[company] = candidates
+
+    # 3. BM25 ranks only the metadata-eligible chunks.
+    #    Use the same tokenizer as build_index().
+    query_tokens = re.findall(
+        r"[a-z]+|\d+(?:[.,]\d+)*",
+        question.lower()
+    )
+    if not query_tokens:
+        return []
+
+    scores = index["bm25"].get_scores(query_tokens)
+
+    # Retrieve a candidate pool for each company separately.
+    # This prevents one company from occupying the entire pool in comparisons.
+    candidates_per_company = 12
+    candidate_ids = []
+
+    for company in company_keys:
+        ranked = sorted(
+            company_candidates[company],
+            key=lambda i: float(scores[i]),
+            reverse=True
+        )
+        candidate_ids.extend(ranked[:candidates_per_company])
+
+    # Preserve order while removing any duplicate indices.
+    candidate_ids = list(dict.fromkeys(candidate_ids))
+    if not candidate_ids:
+        return []
+
+    # 4. One DeepSeek call performs evidence reranking and answerability checking.
+    passages = []
+
+    for number, chunk_id in enumerate(candidate_ids, start=1):
+        chunk = chunks[chunk_id]
+        meta = chunk.metadata or {}
+
+        passages.append(
+            f"[{number}] "
+            f"source={meta.get('source', '')} | "
+            f"company={meta.get('company', '')} | "
+            f"document_fiscal_year={meta.get('fiscal_year', '')} | "
+            f"doc_type={meta.get('doc_type', '')} | "
+            f"section={meta.get('section', '')}\n"
+            f"{chunk.page_content}"
+        )
+
+    prompt = f"""You are selecting evidence for a financial-report question.
+Do not answer the question. Use ONLY the numbered passages below.
+
+Question: {question}
+Target companies: {companies}
+Requested fiscal year: {year}
+Requested document type: {doc_type}
+
+Select passages only when they contain direct evidence for a fact required
+to answer the question.
+
+Rules:
+1. Check the company in each passage. Do not confuse companies with similar names.
+2. Check the requested fiscal year. An annual-report passage may contain two
+    year columns; select it only if the requested year's value is actually shown.
+3. For an earnings call, distinguish reported results from guidance for a future year.
+4. For a research report, distinguish actual results from forecasts and peer-company data.
+5. For a person or auditor, check who held the role at the requested date.
+6. A passage that merely mentions the topic, but does not contain the requested
+    fact, is not sufficient.
+7. For a comparison, select evidence for EVERY target company.
+8. Do not infer missing figures, use outside knowledge, or invent evidence.
+9. If any required fact is not supported by the passages, set answerable to false.
+10. Return at most {MAX_RETRIEVED} passage IDs, best evidence first.
+
+Passages:
+{chr(10).join(passages)}
+
+Return ONLY one JSON object in this exact format:
+{{"answerable": true, "selected_ids": [1, 3]}}
+If the evidence is insufficient:
+{{"answerable": false, "selected_ids": []}}
+"""
+
+    llm = make_llm(thinking=True, max_tokens=2048)
+    decision = None
+
+    # Retry once only if the response is not valid JSON.
+    for attempt in range(2):
+        raw = str(llm.invoke(prompt).content).strip()
+        match = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+
+        if match:
+            try:
+                decision = json.loads(match.group(0))
+                break
+            except json.JSONDecodeError:
+                pass
+
+        prompt += "\nYour previous response was not valid JSON. Return only the required JSON object."
+
+    if not isinstance(decision, dict):
+        return []
+    if decision.get("answerable") is not True:
+        return []
+
+    selected_ids = decision.get("selected_ids")
+    if not isinstance(selected_ids, list):
+        return []
+
+    selected_chunk_ids = []
+
+    for number in selected_ids:
+        if type(number) is not int or not (1 <= number <= len(candidate_ids)):
+            continue
+
+        chunk_id = candidate_ids[number - 1]
+        if chunk_id not in selected_chunk_ids:
+            selected_chunk_ids.append(chunk_id)
+
+    selected_chunk_ids = selected_chunk_ids[:MAX_RETRIEVED]
+    if not selected_chunk_ids:
+        return []
+
+    # A comparison must contain evidence for every requested company.
+    selected_companies = {
+        company_key(chunks[i].metadata.get("company", ""))
+        for i in selected_chunk_ids
+    }
+    if not set(company_keys).issubset(selected_companies):
+        return []
+
+    # Return the original Documents created by chunk_document().
+    return [chunks[i] for i in selected_chunk_ids]
 
 
 # =============================================================================
